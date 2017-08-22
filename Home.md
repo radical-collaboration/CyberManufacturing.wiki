@@ -7,4 +7,4 @@ Activities:
  * CBE
 
 Meeting Notes:
-* 8/14/2017
+* [8/14/2017](https://github.com/radical-collaboration/CyberManufacturing/wiki/MeetingNotes_8_14_2017)
