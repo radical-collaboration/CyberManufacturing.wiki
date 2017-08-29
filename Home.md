@@ -8,3 +8,4 @@ Activities:
 
 Meeting Notes:
 * [8/14/2017](https://github.com/radical-collaboration/CyberManufacturing/wiki/MeetingNotes_8_14_2017)
+* [8/29/2017](https://github.com/radical-collaboration/CyberManufacturing/wiki/MeetingNotes_8_29_2017)
