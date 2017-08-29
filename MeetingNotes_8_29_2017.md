@@ -13,7 +13,7 @@ The instructions are the following:
         5. PBM execution: 1 node: PBM uses 16 MPI processes, the rest of the cores will be used for OMP threads. Execution: ``` ibrun -n 16 -o <OMP_NUM_THREADS> ./model.out <coresDEMexecuted> <diameter> >output.txt```
 
 Immediate TODOs for Giannis:
- - [ ] Break the lines in the paper.
+ - [x] Break the lines in the paper.
  - [ ] Create a RP script and commit it with the same simple execution scheme as the example.
 
 Immediate TODOs for Chaitanya:
