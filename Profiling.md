@@ -21,19 +21,20 @@ Test --
 ```
 If any of these does not exist they need to be downloaded:
 
- 1. Download json file of the session: Make sure RADICAL_PILOT_DBURL points to the DB which wa used to run the session
+ 1. Download json file of the session: Make sure ```RADICAL_PILOT_DBURL``` points to the DB which wa used to run the session
 ```          
 radicalpilot-close-session -m export -s Test
 ```
- 2. If the profiles are missing: Make sure RADICAL_PILOT_DBURL points to the DB which wa used to run the session
+ 2. If the profiles are missing: Make sure ```RADICAL_PILOT_DBURL```points to the DB which wa used to run the session
 ```   
 radicalpilot-fetch-profiles Test -s
 ```
-    After downloading the profiles there might be a need to do a small cleanup for duplicate files. Please check before proceedding with the next step
+
+After downloading the profiles there might be a need to do a small cleanup for duplicate files. Please check before proceeding with the next step
 
 
 # Getting Data:
-
+Assume we have a  
 Open a python of ipython terminal and do the following:
 
 ```
@@ -47,6 +48,7 @@ src = 'Test'
 session = ra.Session(sid=sid, stype='radical.pilot', src=src)
 
 # Get the duration of executing all the units.
+units = session.filter(uid=uid,etype='unit',inplace=False)
 total_duration = units.duration(state=[rp.AGENT_EXECUTING,rp.AGENT_STAGING_OUTPUT_PENDING])
 print total_duration
 ```
