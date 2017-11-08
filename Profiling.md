@@ -48,7 +48,7 @@ src = 'Test'
 session = ra.Session(sid=sid, stype='radical.pilot', src=src)
 
 # Get the duration of executing all the units.
-units = session.filter(uid=uid,etype='unit',inplace=False)
+units = session.filter(etype='unit',inplace=False)
 total_duration = units.duration(state=[rp.AGENT_EXECUTING,rp.AGENT_STAGING_OUTPUT_PENDING])
 print total_duration
 ```
