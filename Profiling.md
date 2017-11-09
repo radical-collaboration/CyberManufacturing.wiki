@@ -35,7 +35,7 @@ After downloading the profiles there might be a need to do a small cleanup for d
 
 # Getting Data:
 Assume we have a session called ```Test``` inside a folder called ```Test```.
-Open a python of ipython terminal and do the following:
+Open a python or ipython terminal and do the following:
 
 ```
 import radical.pilot as rp
