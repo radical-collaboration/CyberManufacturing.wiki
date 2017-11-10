@@ -52,7 +52,7 @@ all the arguments are the same as the input generator, except -
 ```last_timestep_index``` is the last timestep index inside the generated file list. It is returned as a value from the program.   
 ```test_number``` points to the test number being executed.   
 
-**6.dummy PBM**   
+**6. dummy PBM**   
 ```pasteTo_path``` path to where the test files need to be copied, should be the same path for the PBM 
  controller.   
 ```last_timestep_index``` is the last timestep index inside the generated file list. It is returned as a value 
