@@ -14,8 +14,8 @@
 ### Input arguments for the scripts.
 **1. LIGGGHTS input file generator inputs:**  
 ```init_timestep``` is the initial timestep of the simulation. Here it has to be 1 always since we have another 
- restart file generator.  
-```final_timestep``` is the final timestep till which the DEM simulation should run.  
+ restart file generator.    
+```final_timestep``` is the final timestep till which the DEM simulation should run.(all other are pre-decided).
 ```min_dia``` is the minimum diameter of the particles for the DEM sim.  
 ```max_dia``` is the maximum diameter of the particles for the DEM sim.  
 ```types_of_particles``` is the # of types of particles in the DEM sim.  
@@ -24,7 +24,7 @@
 
 **2. LIGGGHTS restart file generator:**  
 all the arguments are the same as the input generator, except -   
-```init_timestep``` -  this is the timestep from which the simulation needs to be restarted.  
+```init_timestep``` -  this is the timestep from which the simulation needs to be restarted.( Determined from the PBM_input.json created by the DEM controller).     
 ```final_timestep``` is the final timestep till which the DEM simulation should run.  
 ```min_dia``` is the minimum diameter of the particles for the DEM sim.  
 ```max_dia``` is the maximum diameter of the particles for the DEM sim.  
@@ -33,16 +33,16 @@ all the arguments are the same as the input generator, except -
 ```solid_density``` is the density of the solid particles in the DEM sim.  
 
 **3. Controller PBM resource:**    
-```init_ts``` it is the time (in seconds) from which it will start monitoring the PBM simulation.    
+```init_ts``` it is the time (in seconds) from which it will start monitoring the PBM simulation. ( 0 for 1st execution, 2nd onwards from the PBM_output.json from the last PBM controller execution, others are predecided).    
 ```compartments``` is the number of compartments used in the simulation.  
 ```bins1, bins2``` are the number of solid bins used in the PBM sim.  
 ```pbm_out_path``` is the path to the output directory where the pbm files are printed during the sim.  
 ```mixingtime``` is the amount of time given in the PBM as input, the controller will monitor but not ask to 
- kill the simulation till mixing time is not over.  
+ kill the simulation till mixing time is not over.( from the DEM controller ouput json).    
 
 **4. Controller DEM resource:**  
 ```init_timestep``` is the DEM timestep (will be a multiple of 50000 for our sims, can be changed in the 
- LIGGGHTS input and restart files) from which the controller will start to monitor the DEM sim.  
+ LIGGGHTS input and restart files) from which the controller will start to monitor the DEM sim. (from the last DEM controller execution, others are pre-decided).       
 ```types``` is the number of types of particles being used in the DEM simulation.   
 ```liggghts_output_path``` is the path to output directory of the DEM sims.  
 
