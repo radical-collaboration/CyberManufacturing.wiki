@@ -58,3 +58,14 @@ all the arguments are the same as the input generator, except -
 ```last_timestep_index``` is the last timestep index inside the generated file list. It is returned as a value 
  from the program.   
 ```test_number``` points to the test number being executed.   
+### Example of data transfer 
+1. Run the DEM file with initial in file. Generate the impact and collision files. All the parameters can be passed as arguments in the RP config file.       
+2. Execute the DEM controller simulaneously, with input 0 16 $PATHtoLIGGGHTS_PostDir.   
+3. RP will monitor the DEM_status.json file generated in the DEM controller dir.   
+4. When the status changes to 1, DEM needs to be killed and the PBM needs to be initiated. In the meanwhile, the PBM_input.json is created. The file contains the mixing time, which will be an input to the PBM Controller.   
+5. DEM controller will also create a PBM_input.in file for the PBM executable in the DEM controller dir. This file needs to be transferred to the PBM executable dir before switching to the PBM and the PBM controller.    
+6. Execute the PBM and its controller. initial input to the controller script : 0 16 16 $PATHtoPBMcsvDumpDir mixingTime(from the PBM_input.json file).    
+7. RP will monitor the PBM_status.json file, once the status changes to 1, the PBM and the controller have to be killed. This will also print a PBM_output.json.   
+8. If the status of the PBM_status.json is 1, we need to restart the DEM simulation and the DEM controller. We will need to create the restart file for the DEM before the execution. Inputs to that file : init_timestep ( obtain this from the PBM_input.json with the keyword 'time step') other inputs are already defined in the RP config file.    
+9. Repeat till the status changes to 1 or 2. If the status is 1 and we need to restart the PBM and its controller, the init_ts argument of the PBM contoller will be taken from the PBM output json of the last PBM controller initiation, with the keyowrd 'last timestep'.    
+10. Repeat this till one of the status files gives status as 2. 2 indicates that all the executions need to be killed and that steady state is reached. Download all data files.
