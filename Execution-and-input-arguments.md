@@ -6,7 +6,7 @@
  total_flow_rate solid_density```   
 2. ```python liggghts_input_restart_python.py init_timestep final_timestep min_dia max_dia types_of_particles 
  total_flow_rate solid_density```   
-3. ```python controllerPBMresourceMain.py init_ts bins1 bins2 pbm_out_path mixingtime```   
+3. ```python controllerPBMresourceMain.py init_ts bins1 bins2 pbm_out_path mixingtime init_timestep final_timestep min_dia max_dia types_of_particles total_flow_rate solid_density```   
 4. ```python controller_DEMresource_main.py init_timestep types liggghts_output_path```   
 5. ```python dummy_DEM.py pasteTo_path last_timestep_index test_number```   
 6. ```python dummy_PBM.py pasteTo_path last_timestep_index test_number```   
@@ -39,6 +39,7 @@ all the arguments are the same as the input generator, except -
 ```pbm_out_path``` is the path to the output directory where the pbm files are printed during the sim.  
 ```mixingtime``` is the amount of time given in the PBM as input, the controller will monitor but not ask to 
  kill the simulation till mixing time is not over.( from the DEM controller ouput json).    
+_All other inputs after mixing time are the same as liggghts restart file_
 
 **4. Controller DEM resource:**  
 ```init_timestep``` is the DEM timestep (will be a multiple of 50000 for our sims, can be changed in the 
