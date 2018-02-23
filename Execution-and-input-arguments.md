@@ -7,7 +7,7 @@
 2. ```python liggghts_input_restart_python.py init_timestep final_timestep min_dia max_dia types_of_particles 
  total_flow_rate solid_density```   
 3. ```python controllerPBMresourceMain.py init_ts bins1 bins2 pbm_out_path mixingtime init_timestep final_timestep min_dia max_dia types_of_particles total_flow_rate solid_density```   
-4. ```python controller_DEMresource_main.py init_timestep types liggghts_output_path```   
+4. ```python controller_DEMresource_main.py init_timestep types liggghts_output_path min_dia max_dia types_of_particles solid_density```   
 5. ```python dummy_DEM.py pasteTo_path last_timestep_index test_number```   
 6. ```python dummy_PBM.py pasteTo_path last_timestep_index test_number```   
 
@@ -46,6 +46,7 @@ _All other inputs after mixing time are the same as liggghts restart file_
  LIGGGHTS input and restart files) from which the controller will start to monitor the DEM sim. (from the last DEM controller execution, others are pre-decided).       
 ```types``` is the number of types of particles being used in the DEM simulation.   
 ```liggghts_output_path``` is the path to output directory of the DEM sims.  
+_All others parameters being same as the liggghts restart file_
 
 **5. dummy DEM**  
 ```pasteTo_path``` path to where the test files need to be copied, should be the same path for the DEM 
